@@ -1,0 +1,122 @@
+# SPDX-FileCopyrightText: 2025 Support Eternilab <support@eternilab.com>
+#
+# SPDX-License-Identifier: CECILL-2.1
+
+---
+roles:
+  - src: git@git.unmondelibre.fr:roles-ansible/apparmor.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/apt.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/apticron.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/auditd.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/bash-completion.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/debsecan.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/debsums.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/emacs.git
+    scm: git
+    version: main
+  # - src: git@git.unmondelibre.fr:roles-ansible/fail2ban.git
+  #   scm: git
+  #   version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/filezilla.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/firefox-esr.git
+    scm: git
+    version: main
+  # - src: git@git.unmondelibre.fr:roles-ansible/gpg.git
+  #   scm: git
+  #   version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/grub.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/keepassxc.git
+    scm: git
+    version: main
+  # - src: git@git.unmondelibre.fr:roles-ansible/kleopatra.git
+  #   scm: git
+  #   version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/libreoffice.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/lynis.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/monit.git
+    scm: git
+    version: main
+  # - src: git@git.unmondelibre.fr:roles-ansible/needrestart.git
+  #   scm: git
+  #   version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/nmcli.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/ntpsec.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/openssh-client.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/openssh-server.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/openssl.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/pam.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/pipewire.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/plik-client.git
+    scm: git
+    version: main
+  # - src: git@git.unmondelibre.fr:roles-ansible/rsyslog.git
+  #   scm: git
+  #   version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/sddm.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/sysctl.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/sysstat.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/sudo.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/timezone.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/thunderbird.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/udev.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/unzip.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/vim.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/wireguard.git
+    scm: git
+    version: main
+
+collections: []

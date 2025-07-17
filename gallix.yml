@@ -1,0 +1,77 @@
+# SPDX-FileCopyrightText: 2025 Support Eternilab <support@eternilab.com>
+#
+# SPDX-License-Identifier: CECILL-2.1
+
+---
+#######################################
+### Customisation poste Gallix
+- name: "Configuration des postes utilisateurs nomades"
+  hosts:
+    - all
+  roles:
+    - apparmor
+    - apt
+    - apticron
+    - auditd
+    - bash-completion
+    - debsecan
+    - debsums
+    - emacs
+    # - fail2ban
+    - filezilla
+    - firefox-esr
+    # - gpg
+    - grub
+    # - kde
+    - keepassxc
+    # - kleopatra
+    - libreoffice
+    - lynis
+    - monit
+    # - needrestart
+    - nmcli
+    - ntpsec
+    - openssh-client
+    - openssh-server
+    - openssl
+    - pam
+    - pipewire
+    - plik-client
+    # - rsyslog
+    - sddm
+    - sysctl
+    - sysstat
+    - sudo
+    - timezone
+    - thunderbird
+    - udev
+    - unzip
+    - vim
+    - wireguard
+    # - strongswan
+  tags:
+    - gallix
+
+- name: "Install some common packages that do not need specific configuration"
+  hosts:
+    - all
+  tasks:
+    - name: "Install custom packages"
+      ansible.builtin.apt:
+        state: present
+        pkg:
+          - curl
+          - bash-completion
+        autoclean: true
+        autoremove: true
+        force_apt_get: true
+        update_cache: true
+        cache_valid_time: 3600
+        install_recommends: false
+      become: true
+      when:
+        "(ansible_facts['pkg_mgr'] == 'apt')
+        and (ansible_facts['distribution'] == 'Debian')"
+  tags:
+    - install
+    - gallix
