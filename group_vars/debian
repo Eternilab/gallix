@@ -1,0 +1,61 @@
+---
+ansible_python_interpreter: /usr/bin/python3
+conf_dir: /etc
+etc_path: /etc
+root_group: root
+admin_log_group: adm
+
+bin_path: /usr/local/bin
+
+ca_certificates_dir: /usr/local/share/ca-certificates
+ca_certificates_upd_cmd:
+  - /usr/sbin/update-ca-certificates
+
+### Services
+apache2_path: /etc/apache2
+apache2_service_name: apache2
+nginx_path: /etc/nginx
+
+webserver_user: www-data
+webserver_run: /run
+#webserver_www_root: /var/www
+
+tftpd_top_dir: /srv/tftp
+monit_path: /etc/monit
+monit_d_path: /etc/monit/monitrc.d
+monit_loadavg_1min: 1.5
+monit_loadavg_5min: 0.75
+
+init_scripts_path: /etc/init.d
+init_scripts_local_path: "init_scripts_path"
+init_scripts_sshd_bin: ssh
+
+sshd_pid_file: /var/run/sshd.pid
+sshd_bin: /usr/sbin/sshd
+sshd_sftp_bin: /usr/lib/openssh/sftp-server
+
+ntp_conf_dir: /etc/ntpsec
+ntp_user: ntpsec
+ntp_group: ntpsec
+ntp_bin: ntpsec
+
+ntpd_pid_file: /var/run/ntpd.pid
+ntpd_bin: "{{ ntp_bin }}"
+
+dhcpd_config_path: "{{ conf_dir }}/dhcp"
+dhcpd_bin: isc-dhcp-server
+
+zabbix_user: zabbix
+zabbix_group: zabbix
+zabbix_path: /etc/zabbix
+zabbix_agent_bin: zabbix-agent
+zabbix_agent_pid_path: /var/run/zabbix
+zabbix_agent_log_path: /var/log/zabbix-agent
+
+unbound_user: unbound
+unbound_group: unbound
+
+odoo_conf_dir: "{{ conf_dir }}/odoo"
+
+jitsi_path: /etc/jitsi
+jigasi_path: "{{ jitsi_path }}/jigasi"

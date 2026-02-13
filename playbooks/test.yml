@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2025 Support Eternilab <support@eternilab.com>
+#
+# SPDX-License-Identifier: CECILL-2.1
+
+---
+#######################################
+### Customisation poste Gallix
+- name: "Configuration des postes utilisateurs nomades"
+  hosts:
+    - all
+  roles:
+    - ntpsec
+    # - hostname
+    # - clamav
+    # - fail2ban
+    # - grub
+    # - hostname
+    # - postfix
+    # - gallix
+  tags:
+    - gallix
+

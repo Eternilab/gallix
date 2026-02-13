@@ -1,0 +1,6 @@
+---
+ipv4_suffix: 25
+ipv6_suffix: 13
+ipv4: "{{ ipv4_vpn_prefix }}.{{ ipv4_suffix }}"
+#ipv6: "{{ ipv6_vpn_prefix }}::{{ ipv6_suffix }}"
+  user: "Benoit Nivesse"

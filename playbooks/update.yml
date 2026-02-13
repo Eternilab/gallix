@@ -1,0 +1,35 @@
+---
+# Prepare by OS groups
+- hosts:
+    - all
+  tasks:
+    - name: Create groups based on the OS
+      group_by:
+        key: "{{ ansible_os_family | lower }}"
+      tags:
+        - always
+      changed_when: false
+
+- hosts:
+    - all
+  tasks:
+    - name: show the groups the host(s) are in
+      debug:
+        msg: "{{group_names}}"
+      tags:
+        - always
+
+- hosts:
+    - debian
+  tasks:
+    - name: Update APT cache
+      ansible.builtin.apt:
+        autoclean: true
+        update_cache: true
+        cache_valid_time: 21600
+      become: true
+    - name: Check for upgradable
+      ansible.builtin.apt:
+        upgrade: true
+      become: true
+      check_mode: true

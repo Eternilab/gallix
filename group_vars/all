@@ -1,0 +1,41 @@
+---
+ansible_managed: "Ansible managed: {{ template_path }} modified on {{ template_run_date }} by {{ template_uid }} on {{ template_host }}"
+sshd_admins: oline sleroy mbrel tmimouni dattou bnivesse
+sshd_allowed_users: "{{ sshd_admins }} debian {% if inventory_hostname in groups['formation'] or inventory_hostname in groups['workstations'] %}local{% endif %}"
+sshd_allowed_groups: "{{ sshd_admins }} debian {% if inventory_hostname in groups['formation'] or inventory_hostname in groups['workstations'] %}local{% endif %}"
+# IPs addresses on which sshd must listen
+sshd_ipv4: "{{ ipv4 }}"
+sshd_ipv6: "{{ ipv6 }}"
+email_tech: tech@eternilab.com
+monit_common_servicelist:
+  - system
+  - openssh-server
+  - ntpd
+#  - postfix
+smtp_server: smtp.unmondelibre.fr
+syslog_servers:
+  - 10.100.10.7
+  - 10.100.10.227
+domain_name: "eternilab.com" # not in use
+domainname: eternilab.com
+dns_master_servers:
+  - 10.100.10.3
+  - 10.100.10.5
+ntp_server_upstream:
+  - 51.15.195.76
+  - 195.154.200.68
+  - 51.158.146.73
+  - 37.59.38.13
+ntp_pool_upstream:
+  - 0.fr.pool.ntp.org
+  - 1.fr.pool.ntp.org
+  - 2.fr.pool.ntp.org
+  - 3.fr.pool.ntp.org
+timezone: "Europe/Paris"
+#zabbix_server: 10.100.10.243
+sshd_users:
+  keys:
+    - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIgqltXgv64FJepT9qL6e7V88iQXv5h6CcG8ToJaeBwo jmaurin@GranoLAX"
+    - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGAot7fxAy+3Jhjs7mOYvTQRA37VAyYbDo05+1dEPegN oline@whaou"
+
+disable_ipv6: true

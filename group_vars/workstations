@@ -1,0 +1,99 @@
+---
+ansible_user: local
+monit_specific_servicelist: []
+pam_apt_packages:
+  - libpam-pwquality
+  - libpam-tmpdir
+  - libpam-fprintd
+firefox_apt_packages:
+  - firefox-esr
+  - firefox-esr-l10n-fr
+firefox_extension_list:
+  - {name: "passbolt@passbolt.com",
+     url: "{{ firefox_extension_src_url }}/passbolt/latest.xpi",
+     mode: "force_installed"}
+  - {name: "addon@darkreader.org",
+     url: "{{ firefox_extension_src_url }}/darkreader/latest.xpi",
+     mode: "force_installed"}
+  - {name: "uBlock0@raymondhill.net",
+     url: "{{ firefox_extension_src_url }}/ublock-origin/latest.xpi",
+     mode: "force_installed"}
+  - {name: "@contain-facebook",
+     url: "{{ firefox_extension_src_url }}/facebook-container/latest.xpi",
+     mode: "normal_installed"}
+  # HTTPS+ Checker
+  - {name: "{b6c51e19-dafa-4207-a133-b39ac9f7f7c2}",
+     url: "{{ firefox_extension_src_url }}/httpspluschecker/latest.xpi",
+     mode: "allowed"}
+  - {name: "spdyindicator@chengsun.github.com",
+     url: "{{ firefox_extension_src_url }}/http2-indicator/latest.xpi",
+     mode: "allowed"}
+  - {name: "amptra@keepa.com",
+     url: "{{ firefox_extension_src_url }}/keepa/latest.xpi",
+     mode: "allowed"}
+  # Video download helper
+  - {name: "{b9db16a4-6edc-47ec-a1f4-b86292ed211d}",
+     url: "{{ firefox_extension_src_url }}/video-downloadhelper/latest.xpi",
+     mode: "allowed"}
+  # No Script
+  - {name: "{73a6fe31-595d-460b-a920-fcc0f8843232}",
+     url: "{{ firefox_extension_src_url }}/noscript/latest.xpi",
+     mode: "allowed"}
+  # Tree Style Tab
+  - {name: "treestyletab@piro.sakura.ne.jp",
+     url: "{{ firefox_extension_src_url }}/tree-style-tab/latest.xpi",
+     mode: "allowed"}
+  # KeePassXC-Browser
+  - {name: "keepassxc-browser@keepassxc.org",
+     url: "{{ firefox_extension_src_url }}/keepassxc-browser/latest.xpi",
+     mode: "allowed"}
+  # FR pack
+  - {name: "langpack-fr@firefox-esr.mozilla.org",
+     url: "file:///usr/lib/firefox-esr/browser/extensions/langpack-fr@firefox-esr.mozilla.org.xpi",
+     mode: "force_installed"}
+  - {name: "langpack-fr@firefox.mozilla.org",
+     url: "file:///usr/lib/firefox-esr/browser/extensions/langpack-fr@firefox.mozilla.org.xpi",
+     mode: "normal_installed"}
+  - {name: "fr-dicollecte@dictionaries.addons.mozilla.org",
+     url: "{{ firefox_extension_src_url }}/dictionnaire-fran%C3%A7ais1/latest.xpi",
+     mode: "force_installed"}
+thunderbird_apt_packages:
+  - thunderbird
+  - thunderbird-l10n-fr
+thunderbird_extension_list:
+  - {name: "addon@darkreader.org",
+     url: "{{ thunderbird_extension_src_url }}/darkreader/latest.xpi",
+     mode: "force_installed"}
+  - {name: "uBlock0@raymondhill.net",
+     url: "{{ thunderbird_extension_src_url }}/ublock-origin/latest.xpi",
+     mode: "force_installed"}
+  # Remove duplicates
+  - {name: "{a300a000-5e21-4ee0-a115-9ec8f4eaa92b}",
+     url: "{{ thunderbird_extension_src_url }}/removedupes/latest.xpi",
+     mode: "normal_installed"}
+  # plik @ Eternilab
+  - {name: "plik@johannes-endres.de",
+     url: "{{ thunderbird_extension_src_url }}/filelink-for-plik/latest.xpi",
+     mode: "force_installed"}
+  # CardBook for clean carddav access on nextcloud
+  - {name: "cardbook@vigneau.philippe",
+     url: "{{ thunderbird_extension_src_url }}/cardbook/latest.xpi",
+     mode: "normal_installed"}
+  # rspamd learning plugin for admins
+  - {name: "rspamd-spamness@alexander.moisseev",
+     url: "{{ thunderbird_extension_src_url }}/rspamd-spamness/latest.xpi",
+     mode: "allowed"}
+  # FR pack
+  - {name: "langpack-fr@thunderbird.mozilla.org",
+     url: "file:///usr/lib/thunderbird/extensions/langpack-fr@thunderbird.mozilla.org.xpi",
+     mode: "force_installed"}
+  - {name: "fr-dicollecte@dictionaries.addons.mozilla.org",
+     url: "{{ thunderbird_extension_src_url }}/dictionnaire-fran%C3%A7ais1/latest.xpi",
+     mode: "force_installed"}
+libreoffice_apt_packages:
+  - libreoffice
+  - libreoffice-l10n-fr
+  - hyphen-fr
+sshd_ipv6: "::1"
+# Disable IPv6 on workstations to make Wireguard work in non split mode
+grub_cmdline_linux_default: "quiet ipv6.disable=1"

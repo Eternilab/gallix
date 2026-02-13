@@ -19,6 +19,12 @@ roles:
   - src: git@git.unmondelibre.fr:roles-ansible/bash-completion.git
     scm: git
     version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/clamav.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/debian.git
+    scm: git
+    version: main
   - src: git@git.unmondelibre.fr:roles-ansible/debsecan.git
     scm: git
     version: main
@@ -28,9 +34,9 @@ roles:
   - src: git@git.unmondelibre.fr:roles-ansible/emacs.git
     scm: git
     version: main
-  # - src: git@git.unmondelibre.fr:roles-ansible/fail2ban.git
-  #   scm: git
-  #   version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/fail2ban.git
+    scm: git
+    version: dev_benoit
   - src: git@git.unmondelibre.fr:roles-ansible/filezilla.git
     scm: git
     version: main
@@ -58,9 +64,9 @@ roles:
   - src: git@git.unmondelibre.fr:roles-ansible/monit.git
     scm: git
     version: main
-  # - src: git@git.unmondelibre.fr:roles-ansible/needrestart.git
-  #   scm: git
-  #   version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/needrestart.git
+    scm: git
+    version: main
   - src: git@git.unmondelibre.fr:roles-ansible/nmcli.git
     scm: git
     version: main
@@ -116,6 +122,24 @@ roles:
     scm: git
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/wireguard.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/hostname.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/molly-guard.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/unattended-upgrades.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/usbguard.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/postfix.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/mailer.git
     scm: git
     version: main
 

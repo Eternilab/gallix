@@ -1,0 +1,15 @@
+---
+- name: Get roles
+  hosts: all
+  gather_facts: false
+  pre_tasks:
+    - name: Install Ansible roles and collections
+      ansible.builtin.command:
+        # cmd: ansible-galaxy install -r ../requirements.yml
+        cmd: >-
+          ansible-galaxy install
+          -r requirements.yml
+          -p roles/
+          -v
+          --keep-scm-meta
+      # when: install_requirements is defined
