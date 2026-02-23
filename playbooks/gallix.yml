@@ -14,22 +14,26 @@
     - apticron
     - auditd
     - bash-completion
+     - clamav
+    # - cloud-init
     - debsecan
     - debsums
     - emacs
-    # - fail2ban
+     - fail2ban
     - filezilla
     - firefox-esr
     # - gpg
     - grub
+    - hostname
     # - kde
     - keepassxc
     # - kleopatra
     - libreoffice
     - lynis
     - monit
-    # - needrestart
-    - nmcli
+    - molly-guard
+    - needrestart
+    # - nmcli
     - ntpsec
     - openssh-client
     - openssh-server
@@ -37,6 +41,7 @@
     - pam
     - pipewire
     - plik-client
+     - postfix
     # - rsyslog
     - sddm
     - sysctl
@@ -45,9 +50,12 @@
     - timezone
     - thunderbird
     - udev
+    - unattended-upgrades
     - unzip
+    - usbguard
     - vim
-    - wireguard
+    - gallix
+    # - wireguard
     # - strongswan
   tags:
     - gallix

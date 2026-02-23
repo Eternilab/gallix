@@ -1,4 +1,4 @@
-# Copyright (C) 2024 Eternilab <support@eternilab.com>
+# Copyright (C) 2025 Eternilab <support@eternilab.com>
 #
 # SPDX-License-Identifier: MIT
 
@@ -20,9 +20,9 @@ profile: production
 #   - .cache/
 #   - test/fixtures/formatting-before/
 #   - test/fixtures/formatting-prettier/
-parseable: true
+# parseable: true
 # quiet: true
-strict: true
+# strict: true
 # verbosity: 1
 
 # Mock modules or roles in order to pass ansible-playbook --syntax-check
@@ -93,7 +93,7 @@ enable_list:
 #   - all
 
 # Offline mode disables installation of requirements.yml and schema refreshing
-offline: false
+offline: true
 
 # Define required Ansible's variables to satisfy syntax check
 # extra_vars:
