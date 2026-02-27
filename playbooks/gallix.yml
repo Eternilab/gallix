@@ -9,17 +9,20 @@
   hosts:
     - all
   roles:
+    - sddm
+    - sysctl
+    - sysstat
     - apparmor
     - apt
     - apticron
     - auditd
     - bash-completion
-     - clamav
+    - udev
     # - cloud-init
     - debsecan
     - debsums
     - emacs
-     - fail2ban
+    - fail2ban
     - filezilla
     - firefox-esr
     # - gpg
@@ -41,19 +44,16 @@
     - pam
     - pipewire
     - plik-client
-     - postfix
+    - postfix
     # - rsyslog
-    - sddm
-    - sysctl
-    - sysstat
     - sudo
     - timezone
     - thunderbird
-    - udev
     - unattended-upgrades
     - unzip
-    - usbguard
+    #- usbguard
     - vim
+    - clamav
     - gallix
     # - wireguard
     # - strongswan
