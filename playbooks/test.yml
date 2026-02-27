@@ -9,14 +9,16 @@
   hosts:
     - all
   roles:
-    - ntpsec
+    # - lynis
+    # - openssh-server
+    # - usbguard
+    # - clamav
     # - hostname
     # - clamav
     # - fail2ban
     # - grub
     # - hostname
     # - postfix
-    # - gallix
+    - gallix
   tags:
     - gallix
-
