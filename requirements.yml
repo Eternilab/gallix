@@ -21,7 +21,7 @@ roles:
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/clamav.git
     scm: git
-    version: main
+    version: dev_benoit
   - src: git@git.unmondelibre.fr:roles-ansible/debian.git
     scm: git
     version: main
