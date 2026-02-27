@@ -1,10 +1,11 @@
-PLAYBOOK_OPTIONS=-K -D --ask-vault-pass
+#PLAYBOOK_OPTIONS=-K -D --ask-vault-pass
+PLAYBOOK_OPTIONS=-K -D 
 #PLAYBOOK_OPTIONS=-D -K
 PLAYBOOK_PATH="playbooks"
 PLAYBOOK_SITE=gallix.yml
 
 # When ready and tested, can add --force in a new dependforcetarget
-DEPEND_CLEAN=ansible-galaxy install -r $(PLAYBOOK_PATH)/requirements.yml -v --keep-scm-meta
+DEPEND_CLEAN=ansible-galaxy install -r requirements.yml -v --keep-scm-meta
 DEPEND_DIRTY=echo "$${i%%.git}: this role is dirty and we can't force update without losing data. Commit your changes and retry make depend."
 
 ping:
