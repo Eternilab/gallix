@@ -9,50 +9,41 @@
   hosts:
     - all
   roles:
-    - sddm
-    - sysctl
-    - sysstat
-    - apparmor
-    - apt
-    - apticron
-    - auditd
-    - bash-completion
-    - udev
-    # - cloud-init
-    - debsecan
-    - debsums
-    - emacs
-    - fail2ban
-    - filezilla
-    - firefox-esr
-    # - gpg
-    - grub
     - hostname
-    # - kde
-    - keepassxc
-    # - kleopatra
-    - libreoffice
-    - lynis
-    - monit
-    - molly-guard
-    - needrestart
-    # - nmcli
+    - timezone
     - ntpsec
+    - sudo
+    - molly-guard
     - openssh-client
     - openssh-server
+    - nft
+    - fail2ban
+    - sysstat
+    - sddm
+    - sysctl
+    - apparmor
     - openssl
     - pam
-    - pipewire
-    - plik-client
-    - postfix
-    # - rsyslog
-    - sudo
-    - timezone
-    - thunderbird
+    - apticron
+    - auditd
+    - udev
+    - apt
     - unattended-upgrades
-    - unzip
-    #- usbguard
-    - vim
+    - lynis
+    - monit
+    - needrestart
+    - usbguard
+    - debsecan
+    - debsums
+    - grub
+    - libreoffice
+    # - nmcli
+    - postfix
+    - keepassxc
+    # - rsyslog
+    - thunderbird
+    - filezilla
+    # - firefox-esr
     - clamav
     - gallix
     # - wireguard
