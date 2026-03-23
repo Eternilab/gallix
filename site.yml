@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2025 Support Eternilab <support@eternilab.com>
+#
+# SPDX-License-Identifier: CECILL-2.1
+
+---
+#######################################
+### Customisation poste Gallix
+- name: "Configuration des postes utilisateurs Gallix"
+  hosts:
+    - all
+  roles:
+    - hostname
+    - timezone
+    - ntpsec
+    - sudo
+    - molly-guard
+    - openssh-client
+    - openssh-server
+    - nft
+    - fail2ban
+    - sysstat
+    - sddm
+    - sysctl
+    - apparmor
+    - openssl
+    - pam
+    - apticron
+    - auditd
+    - udev
+    - apt
+    - unattended-upgrades
+    - lynis
+    - monit
+    - needrestart
+    - usbguard
+    - debsecan
+    - debsums
+    - grub
+    - libreoffice
+    # - nmcli
+    - postfix
+    - keepassxc
+    - strongswan
+    # - rsyslog
+    # - thunderbird
+    # - filezilla
+    # - firefox-esr
+    - clamav
+    - gallix
+    # - wireguard
+    # - strongswan
+  tags:
+    - gallix

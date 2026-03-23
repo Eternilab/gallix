@@ -2,6 +2,7 @@
 PLAYBOOK_OPTIONS=-K -D 
 #PLAYBOOK_OPTIONS=-D -K
 PLAYBOOK_PATH="playbooks"
+PLAYBOOK_PATH="playbooks"
 PLAYBOOK_SITE=gallix.yml
 
 # When ready and tested, can add --force in a new dependforcetarget
@@ -39,7 +40,10 @@ syntax:
 	ansible-playbook --syntax-check $(PLAYBOOK_PATH)/$(PLAYBOOK_SITE)
 
 site:
-	ansible-playbook $(PLAYBOOK_OPTIONS) $(PLAYBOOK_PATH)/$(PLAYBOOK_SITE)
+	ansible-playbook $(PLAYBOOK_OPTIONS) site.yml
+
+gallix:
+	ansible-playbook $(PLAYBOOK_OPTIONS) playbooks/gallix.yml
 
 test:
 	ansible-playbook -D $(PLAYBOOK_PATH)/test.yml

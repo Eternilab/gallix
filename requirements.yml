@@ -16,30 +16,21 @@ roles:
   - src: git@git.unmondelibre.fr:roles-ansible/auditd.git
     scm: git
     version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/bash-completion.git
-    scm: git
-    version: main
   - src: git@git.unmondelibre.fr:roles-ansible/clamav.git
     scm: git
     version: dev_benoit
-  - src: git@git.unmondelibre.fr:roles-ansible/debian.git
-    scm: git
-    version: main
   - src: git@git.unmondelibre.fr:roles-ansible/debsecan.git
     scm: git
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/debsums.git
     scm: git
     version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/emacs.git
-    scm: git
-    version: main
   - src: git@git.unmondelibre.fr:roles-ansible/fail2ban.git
     scm: git
     version: dev_benoit
-  - src: git@git.unmondelibre.fr:roles-ansible/filezilla.git
-    scm: git
-    version: main
+  #  - src: git@git.unmondelibre.fr:roles-ansible/filezilla.git
+  #    scm: git
+  #    version: main
   - src: git@git.unmondelibre.fr:roles-ansible/firefox-esr.git
     scm: git
     version: main
@@ -85,15 +76,6 @@ roles:
   - src: git@git.unmondelibre.fr:roles-ansible/pam.git
     scm: git
     version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/pipewire.git
-    scm: git
-    version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/plik-client.git
-    scm: git
-    version: main
-  # - src: git@git.unmondelibre.fr:roles-ansible/rsyslog.git
-  #   scm: git
-  #   version: main
   - src: git@git.unmondelibre.fr:roles-ansible/sddm.git
     scm: git
     version: main
@@ -109,19 +91,7 @@ roles:
   - src: git@git.unmondelibre.fr:roles-ansible/timezone.git
     scm: git
     version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/thunderbird.git
-    scm: git
-    version: main
   - src: git@git.unmondelibre.fr:roles-ansible/udev.git
-    scm: git
-    version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/unzip.git
-    scm: git
-    version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/vim.git
-    scm: git
-    version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/wireguard.git
     scm: git
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/hostname.git
@@ -136,11 +106,17 @@ roles:
   - src: git@git.unmondelibre.fr:roles-ansible/usbguard.git
     scm: git
     version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/postfix.git
+    #- src: git@git.unmondelibre.fr:roles-ansible/postfix.git
+    #  scm: git
+    #  version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/nft.git
     scm: git
     version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/mailer.git
+  - src: git@git.unmondelibre.fr:roles-ansible/strongswan.git
     scm: git
     version: main
+  #- src: git@git.unmondelibre.fr:roles-ansible/mailer.git
+  #  scm: git
+  #  version: main
 
 collections: []

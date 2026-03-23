@@ -1,0 +1,183 @@
+all:
+  children:
+    debian:
+      hosts:
+        oreo11: {}
+      vars:
+        apt_http_proto: https
+        apt_url_prefix: ''
+        bin_path: /usr/local/bin
+        etc_path: /etc
+        disable_ipv6: true
+        # use by role sysctl to allow ssh to start before network is up
+        ip_nonlocal_bind: 1
+        # Used by role monit
+        init_scripts_local_path: init_scripts_path
+        init_scripts_path: /etc/init.d
+        init_scripts_sshd_bin: ssh
+        root_group: root
+    herouville:
+      hosts:
+        oreo11: {}
+      vars:
+          ipv4: '{{ ipv4_vpn_prefix }}.{{ ipv4_suffix }}'
+          ipv4_admin_nodes:
+            - 192.168.24.254
+          ipv4_lan_prefix: 192.168.24
+          ipv4_prefix_size: '1'
+          ipv4_suffix: 25
+          ipv4_vpn_prefix: 192.168.24
+          ipv6_suffix: 13
+          sshd_port: 22
+    workstations:
+      hosts:
+        oreo11:
+          admin_log_group: adm
+          ansible_become_pass: local
+          ansible_host: 192.168.24.25
+          fqdn_hostname: oreo11.eternilab.com
+          # Pour yubikey, mapping "user : Prenom Nom"
+          pkcs11_mapping:
+            local: Benoit Nivesse
+          usbguard_config: ''
+  vars:
+    ansible_managed: 'Ansible managed: {{ template_path }} modified on {{ template_run_date
+     }} by {{ template_uid }} on {{ template_host }}'
+    ansible_user: local
+    ca_certificates_dir: /usr/local/share/ca-certificates
+    ca_certificates_upd_cmd:
+      - /usr/sbin/update-ca-certificates
+    dns_servers:
+      - 8.8.8.8
+      - 192.168.24.254
+    domainname: eternilab.com
+    email_tech: tech@eternilab.com
+    firefox_apt_packages:
+      - firefox-esr
+      - firefox-esr-l10n-fr
+    firefox_extension_list:
+      - mode: force_installed
+        name: passbolt@passbolt.com
+        url: '{{ firefox_extension_src_url }}/passbolt/latest.xpi'
+      - mode: force_installed
+        name: addon@darkreader.org
+        url: '{{ firefox_extension_src_url }}/darkreader/latest.xpi'
+      - mode: force_installed
+        name: uBlock0@raymondhill.net
+        url: '{{ firefox_extension_src_url }}/ublock-origin/latest.xpi'
+      - mode: normal_installed
+        name: '@contain-facebook'
+        url: '{{ firefox_extension_src_url }}/facebook-container/latest.xpi'
+      - mode: allowed
+        name: '{b6c51e19-dafa-4207-a133-b39ac9f7f7c2}'
+        url: '{{ firefox_extension_src_url }}/httpspluschecker/latest.xpi'
+      - mode: allowed
+        name: spdyindicator@chengsun.github.com
+        url: '{{ firefox_extension_src_url }}/http2-indicator/latest.xpi'
+      - mode: allowed
+        name: amptra@keepa.com
+        url: '{{ firefox_extension_src_url }}/keepa/latest.xpi'
+      - mode: allowed
+        name: '{b9db16a4-6edc-47ec-a1f4-b86292ed211d}'
+        url: '{{ firefox_extension_src_url }}/video-downloadhelper/latest.xpi'
+      - mode: allowed
+        name: '{73a6fe31-595d-460b-a920-fcc0f8843232}'
+        url: '{{ firefox_extension_src_url }}/noscript/latest.xpi'
+      - mode: allowed
+        name: treestyletab@piro.sakura.ne.jp
+        url: '{{ firefox_extension_src_url }}/tree-style-tab/latest.xpi'
+      - mode: allowed
+        name: keepassxc-browser@keepassxc.org
+        url: '{{ firefox_extension_src_url }}/keepassxc-browser/latest.xpi'
+      - mode: force_installed
+        name: langpack-fr@firefox-esr.mozilla.org
+        url: file:///usr/lib/firefox-esr/browser/extensions/langpack-fr@firefox-esr.mozilla.org.xpi
+      - mode: normal_installed
+        name: langpack-fr@firefox.mozilla.org
+        url: file:///usr/lib/firefox-esr/browser/extensions/langpack-fr@firefox.mozilla.org.xpi
+      - mode: force_installed
+        name: fr-dicollecte@dictionaries.addons.mozilla.org
+        url: '{{ firefox_extension_src_url }}/dictionnaire-fran%C3%A7ais1/latest.xpi'
+    grub_cmdline_linux_default: quiet ipv6.disable=1
+    libreoffice_apt_packages:
+      - libreoffice
+      - libreoffice-l10n-fr
+      - hyphen-fr
+    monit_common_servicelist:
+      - system
+      - openssh-server
+      - ntpd
+    ntp_pool_upstream:
+      - 0.fr.pool.ntp.org
+      - 1.fr.pool.ntp.org
+      - 2.fr.pool.ntp.org
+      - 3.fr.pool.ntp.org
+    ntp_server_upstream:
+      - 51.15.195.76
+      - 195.154.200.68
+      - 51.158.146.73
+      - 37.59.38.13
+    ntp_servers:
+      - 0.fr.pool.ntp.org
+      - 1.fr.pool.ntp.org
+      - 2.fr.pool.ntp.org
+      - 3.fr.pool.ntp.org
+    pam_apt_packages:
+      - libpam-pwquality
+      - libpam-tmpdir
+      - libpam-fprintd # fingerprint
+      - cracklib-runtime
+    postfix_mailer_domain: domain.tld
+    postfix_smtp_hostname: mx.domain.tld
+    proxy_env:
+      zone: eternilab
+    smtp_server: smtp.unmondelibre.fr
+    sshd_admins: oline sleroy mbrel tmimouni dattou bnivesse
+    sshd_allowed_groups: '{{ sshd_admins }} debian {% if inventory_hostname
+      in groups[''formation''] or inventory_hostname in groups[''workstations'']
+      %}local{% endif %}'
+    sshd_allowed_users: '{{ sshd_admins }} debian {% if inventory_hostname in
+      groups[''formation''] or inventory_hostname in groups[''workstations'']
+      %}local{% endif %}'
+    sshd_bin: /usr/sbin/sshd
+    sshd_ipv4: '{{ ipv4 }}'
+    sshd_ipv6: ::1
+    sshd_pid_file: /var/run/sshd.pid
+    sshd_sftp_bin: /usr/lib/openssh/sftp-server
+    sshd_users:
+    keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGAot7fxAy+3Jhjs7mOYvTQRA37VAyYbDo05+1dEPegN
+        oline@whaou
+    step_ca_ra_fqdn: ra.eternilab.com
+    syslog_servers:
+      - 10.100.10.7
+      - 10.100.10.227
+    thunderbird_apt_packages:
+      - thunderbird
+      - thunderbird-l10n-fr
+    thunderbird_extension_list:
+      - mode: force_installed
+        name: addon@darkreader.org
+        url: '{{ thunderbird_extension_src_url }}/darkreader/latest.xpi'
+      - mode: force_installed
+        name: uBlock0@raymondhill.net
+        url: '{{ thunderbird_extension_src_url }}/ublock-origin/latest.xpi'
+      - mode: normal_installed
+        name: '{a300a000-5e21-4ee0-a115-9ec8f4eaa92b}'
+        url: '{{ thunderbird_extension_src_url }}/removedupes/latest.xpi'
+      - mode: force_installed
+        name: plik@johannes-endres.de
+        url: '{{ thunderbird_extension_src_url }}/filelink-for-plik/latest.xpi'
+      - mode: normal_installed
+        name: cardbook@vigneau.philippe
+        url: '{{ thunderbird_extension_src_url }}/cardbook/latest.xpi'
+      - mode: allowed
+        name: rspamd-spamness@alexander.moisseev
+        url: '{{ thunderbird_extension_src_url }}/rspamd-spamness/latest.xpi'
+      - mode: force_installed
+        name: langpack-fr@thunderbird.mozilla.org
+        url: file:///usr/lib/thunderbird/extensions/langpack-fr@thunderbird.mozilla.org.xpi
+      - mode: force_installed
+        name: fr-dicollecte@dictionaries.addons.mozilla.org
+        url: '{{ thunderbird_extension_src_url }}/dictionnaire-fran%C3%A7ais1/latest.xpi'
+    timezone: Europe/Paris
