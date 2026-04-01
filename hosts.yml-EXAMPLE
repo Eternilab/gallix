@@ -2,6 +2,7 @@ all:
   children:
     debian:
       hosts:
+<<<<<<< HEAD
         HOST_EXEMPLE: {}
       vars:
         disable_ipv6: true

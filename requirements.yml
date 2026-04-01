@@ -18,7 +18,7 @@ roles:
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/clamav.git
     scm: git
-    version: main
+    version: dev_benoit
   - src: git@git.unmondelibre.fr:roles-ansible/debsecan.git
     scm: git
     version: main
@@ -113,6 +113,9 @@ roles:
     scm: git
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/glpi-inventory.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/usbguard.git
     scm: git
     version: main
     #- src: git@git.unmondelibre.fr:roles-ansible/postfix.git
