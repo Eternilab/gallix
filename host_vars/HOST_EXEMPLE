@@ -1,0 +1,26 @@
+---
+ipv4_suffix: 25
+#ipv6_suffix: 13
+ipv4: "{{ ipv4_vpn_prefix }}.{{ ipv4_suffix }}"
+#ipv6: "{{ ipv6_vpn_prefix }}::{{ ipv6_suffix }}"
+pkcs11_mapping:
+  user: "User Exemple"
+
+postfix_smtp_hostname : mx.domain.tld
+postfix_mailer_domain: domain.tld
+fqdn_hostname: host.domain.tld
+
+sshd_port: 22
+
+ip_nonlocal_bind: 1
+
+# List device with usbguard list-devices
+usbguard_config: ''
+#   - policy: allow
+#     id:
+#     serial:
+#     name:
+#     hash:
+#     parent_hash:
+#     with_interface:
+#     connect_type:

@@ -1,0 +1,19 @@
+---
+# proxy_env:
+#  zone: domain.tld
+dns_servers:
+  - 8.8.8.8
+ntp_servers:
+  - 0.fr.pool.ntp.org
+  - 1.fr.pool.ntp.org
+  - 2.fr.pool.ntp.org
+  - 3.fr.pool.ntp.org
+ipv4_lan_prefix: "192.168.1"
+ipv4_vpn_prefix: "192.168.1"
+ipv4_prefix_size: "1"
+apt_http_proto: "https"
+apt_url_prefix: ""
+# step_ca_ra_fqdn: ra.domain.tld
+# sshd_port: 22
+ipv4_admin_nodes: 
+  - 192.168.1.254

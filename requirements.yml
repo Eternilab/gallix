@@ -18,7 +18,7 @@ roles:
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/clamav.git
     scm: git
-    version: dev_benoit
+    version: main
   - src: git@git.unmondelibre.fr:roles-ansible/debsecan.git
     scm: git
     version: main
@@ -27,7 +27,7 @@ roles:
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/fail2ban.git
     scm: git
-    version: dev_benoit
+    version: main
   #  - src: git@git.unmondelibre.fr:roles-ansible/filezilla.git
   #    scm: git
   #    version: main
@@ -40,15 +40,15 @@ roles:
   - src: git@git.unmondelibre.fr:roles-ansible/grub.git
     scm: git
     version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/keepassxc.git
-    scm: git
-    version: main
+  # - src: git@git.unmondelibre.fr:roles-ansible/keepassxc.git
+  #  scm: git
+  #  version: main
   # - src: git@git.unmondelibre.fr:roles-ansible/kleopatra.git
   #   scm: git
   #   version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/libreoffice.git
-    scm: git
-    version: main
+  # - src: git@git.unmondelibre.fr:roles-ansible/libreoffice.git
+  #   scm: git
+  #   version: main
   - src: git@git.unmondelibre.fr:roles-ansible/lynis.git
     scm: git
     version: main
@@ -103,7 +103,16 @@ roles:
   - src: git@git.unmondelibre.fr:roles-ansible/unattended-upgrades.git
     scm: git
     version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/Terminator.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/remmina.git
+    scm: git
+    version: main
   - src: git@git.unmondelibre.fr:roles-ansible/usbguard.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/glpi-inventory.git
     scm: git
     version: main
     #- src: git@git.unmondelibre.fr:roles-ansible/postfix.git
