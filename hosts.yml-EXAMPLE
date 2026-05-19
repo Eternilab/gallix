@@ -2,16 +2,16 @@ all:
   children:
     debian:
       hosts:
-<<<<<<< HEAD
         HOST_EXEMPLE: {}
       vars:
-        disable_ipv6: true
-        # use by role sysctl to allow ssh to start before network is up
-        ip_nonlocal_bind: 1
-    SITE_EXEMPLE:
-      hosts:
-        HOST_EXEMPLE: {}
-      vars:
+          admin_log_group: adm
+          ansible_become_pass: local
+          ansible_host: 192.168.XX.XX
+          fqdn_hostname: host.example.com
+          # Pour yubikey, mapping "user : Prenom Nom"
+          pkcs11_mapping:
+            local: User Name
+          usbguard_config: ''
           ipv4: '{{ ipv4_vpn_prefix }}.{{ ipv4_suffix }}'
           ipv4_admin_nodes:
             - 192.168.1.254
@@ -21,65 +21,12 @@ all:
           ipv4_vpn_prefix: 192.168.1
           ipv6_suffix: 13
           sshd_port: 22
+        disable_ipv6: true
+        # use by role sysctl to allow ssh to start before network is up
+        ip_nonlocal_bind: 1
+    SITE_EXEMPLE:
+      hosts:
+        HOST_EXEMPLE: {}
     workstations:
       hosts:
-        HOST_EXAMPLE:
-          admin_log_group: adm
-          ansible_become_pass: local
-          ansible_host: 192.168.XX.XX
-          fqdn_hostname: oreo11.eternilab.com
-          # Pour yubikey, mapping "user : Prenom Nom"
-          pkcs11_mapping:
-            local: User Name
-          usbguard_config: ''
-  vars:
-    ansible_managed: 'Ansible managed: {{ template_path }} modified on {{ template_run_date
-     }} by {{ template_uid }} on {{ template_host }}'
-    ansible_user: local
-    ca_certificates_dir: /usr/local/share/ca-certificates
-    ca_certificates_upd_cmd:
-      - /usr/sbin/update-ca-certificates
-    dns_servers:
-      - 8.8.8.8
-      - 192.168.24.254
-    domainname: idomain.tld
-    email_tech: tech@domain.tld
-    grub_cmdline_linux_default: quiet ipv6.disable=1
-    monit_common_servicelist:
-      - system
-      - openssh-server
-      - ntpd
-    ntp_pool_upstream:
-      - 0.fr.pool.ntp.org
-      - 1.fr.pool.ntp.org
-      - 2.fr.pool.ntp.org
-      - 3.fr.pool.ntp.org
-    ntp_server_upstream:
-      - 51.15.195.76
-      - 195.154.200.68
-      - 51.158.146.73
-      - 37.59.38.13
-    ntp_servers:
-      - 0.fr.pool.ntp.org
-      - 1.fr.pool.ntp.org
-      - 2.fr.pool.ntp.org
-      - 3.fr.pool.ntp.org
-    pam_apt_packages:
-      - libpam-pwquality
-      - libpam-tmpdir
-      - libpam-fprintd # fingerprint
-      - cracklib-runtime
-    postfix_mailer_domain: domain.tld
-    postfix_smtp_hostname: mx.domain.tld
-    proxy_env:
-      zone: domain.tld
-    smtp_server: smtp.domain.tld
-    sshd_admins: 
-    sshd_allowed_groups: '{{ sshd_admins }} debian 
-    sshd_allowed_users: '{{ sshd_admins }} debian 
-    sshd_ipv4: '{{ ipv4 }}'
-    sshd_ipv6: ::1
-    sshd_users:
-    keys: {}
-    step_ca_ra_fqdn: ra.domain.tld
-    syslog_servers: {}
+        HOST_EXAMPLE: {}

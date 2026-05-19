@@ -12,15 +12,6 @@ ca_certificates_upd_cmd:
   - /usr/sbin/update-ca-certificates
 
 ### Services
-apache2_path: /etc/apache2
-apache2_service_name: apache2
-nginx_path: /etc/nginx
-
-webserver_user: www-data
-webserver_run: /run
-#webserver_www_root: /var/www
-
-tftpd_top_dir: /srv/tftp
 monit_path: /etc/monit
 monit_d_path: /etc/monit/monitrc.d
 monit_loadavg_1min: 1.5
@@ -39,23 +30,11 @@ ntp_user: ntpsec
 ntp_group: ntpsec
 ntp_bin: ntpsec
 
-ntpd_pid_file: /var/run/ntpd.pid
-ntpd_bin: "{{ ntp_bin }}"
-
-dhcpd_config_path: "{{ conf_dir }}/dhcp"
-dhcpd_bin: isc-dhcp-server
-
-zabbix_user: zabbix
-zabbix_group: zabbix
-zabbix_path: /etc/zabbix
-zabbix_agent_bin: zabbix-agent
-zabbix_agent_pid_path: /var/run/zabbix
-zabbix_agent_log_path: /var/log/zabbix-agent
-
-unbound_user: unbound
-unbound_group: unbound
-
-odoo_conf_dir: "{{ conf_dir }}/odoo"
-
-jitsi_path: /etc/jitsi
-jigasi_path: "{{ jitsi_path }}/jigasi"
+# config grub
+# Guide Linux ANSSI BP28 rule BP28_R08
+grub_cmdline_linux: "l1tf=full,force page_poison=on pti=on slab_nomerge=yes slub_debug=FZP spec_store_bypass_disable=seccomp spectre_v2=on mds=full,nosmt mce=0 page_alloc.shuffle=1 rng_core.default_quality=500"
+# Authentification grub
+grub_authentification: false
+grub_user: "root"
+# Use 'grub-mkpasswd-pbkdf2' to generate password
+# grub_password: "grub.pbkdf2.sha512.10000.F5591924B11A1F0FCB831CD393E4DDD1D8B0CC82017BEA56685302FFADCAFADC286A11B4B3356FB2A6CD50CC93ADBE0BB227CD3F96D5E2854FE6AFC379E2375A.8E63C99FB293354B275EEE32E2BF5ACE7AC4FC59EB6CE580455DDD44D2ADBDD4561E08D4CC24C10D6E3CC77AA90694A6640E12A9DC9EEFB242C8DBBD060B3732"

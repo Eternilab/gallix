@@ -94,6 +94,5 @@ libreoffice_apt_packages:
   - libreoffice
   - libreoffice-l10n-fr
   - hyphen-fr
-sshd_ipv6: "::1"
 # Disable IPv6 on workstations to make Wireguard work in non split mode
 grub_cmdline_linux_default: "quiet ipv6.disable=1"
