@@ -1,24 +1,27 @@
 ---
 # Prepare by OS groups
-- hosts:
+- name: "Prepare by os group"
+  hosts:
     - all
   tasks:
     - name: "Create groups based on the OS"
-      group_by:
+      ansible.builtin.group_by:
         key: "{{ ansible_os_family | lower }}"
       tags:
         - always
       changed_when: false
 
-- hosts: all
+- name: "Print groups"
+  hosts: all
   tasks:
-    - name: show the groups the host(s) are in
-      debug:
-        msg: "{{group_names}}"
+    - name: "Show the groups the host(s) are in"
+      ansible.builtin.debug:
+        msg: "{{ group_names }}"
       tags:
         - always
 
-- hosts:
+- name: "Apply upgrade to hosts"
+  hosts:
     - debian
   tasks:
     - name: "Upgrade installed Debian packages via APT"

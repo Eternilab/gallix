@@ -36,16 +36,15 @@
     - debsecan
     - debsums
     - grub
-    - libreoffice
+    # - libreoffice
     # - nmcli
-    - postfix
-    - keepassxc
+    # - postfix
+    #  - keepassxc
     # - rsyslog
-    - thunderbird
-    - filezilla
+    #  - thunderbird
+    #  - filezilla
     # - firefox-esr
     - clamav
-    - gallix
     # - wireguard
     # - strongswan
   tags:

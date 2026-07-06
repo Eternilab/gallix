@@ -1,9 +1,9 @@
 #PLAYBOOK_OPTIONS=-K -D --ask-vault-pass
-PLAYBOOK_OPTIONS=-K -D 
+PLAYBOOK_OPTIONS=-K -D
 #PLAYBOOK_OPTIONS=-D -K
 PLAYBOOK_PATH="playbooks"
 PLAYBOOK_PATH="playbooks"
-PLAYBOOK_SITE=gallix.yml
+PLAYBOOK_SITE=site.yml
 
 # When ready and tested, can add --force in a new dependforcetarget
 DEPEND_CLEAN=ansible-galaxy install -r requirements.yml -v --keep-scm-meta
@@ -41,9 +41,6 @@ syntax:
 
 site:
 	ansible-playbook $(PLAYBOOK_OPTIONS) site.yml
-
-gallix:
-	ansible-playbook $(PLAYBOOK_OPTIONS) playbooks/gallix.yml
 
 test:
 	ansible-playbook -D $(PLAYBOOK_PATH)/test.yml

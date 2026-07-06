@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2025 Support Eternilab <support@eternilab.com>
+# SPDX-FileCopyrightText: 2026 Support Eternilab <support@eternilab.com>
 #
 # SPDX-License-Identifier: CECILL-2.1
 
@@ -18,37 +18,22 @@ roles:
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/clamav.git
     scm: git
-    version: dev_benoit
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/ca-certificates.git
+    scm: git
+    version: main
   - src: git@git.unmondelibre.fr:roles-ansible/debsecan.git
     scm: git
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/debsums.git
     scm: git
     version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/fail2ban.git
-    scm: git
-    version: main
-  #  - src: git@git.unmondelibre.fr:roles-ansible/filezilla.git
-  #    scm: git
-  #    version: main
   - src: git@git.unmondelibre.fr:roles-ansible/firefox-esr.git
     scm: git
     version: main
-  # - src: git@git.unmondelibre.fr:roles-ansible/gpg.git
-  #   scm: git
-  #   version: main
   - src: git@git.unmondelibre.fr:roles-ansible/grub.git
     scm: git
     version: main
-  # - src: git@git.unmondelibre.fr:roles-ansible/keepassxc.git
-  #  scm: git
-  #  version: main
-  # - src: git@git.unmondelibre.fr:roles-ansible/kleopatra.git
-  #   scm: git
-  #   version: main
-  # - src: git@git.unmondelibre.fr:roles-ansible/libreoffice.git
-  #   scm: git
-  #   version: main
   - src: git@git.unmondelibre.fr:roles-ansible/lynis.git
     scm: git
     version: main
@@ -69,7 +54,7 @@ roles:
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/openssh-server.git
     scm: git
-    version: GUIDE_ANSSI
+    version: main
   - src: git@git.unmondelibre.fr:roles-ansible/openssl.git
     scm: git
     version: main
@@ -106,32 +91,26 @@ roles:
   - src: git@git.unmondelibre.fr:roles-ansible/unattended-upgrades.git
     scm: git
     version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/Terminator.git
+  - src: git@git.unmondelibre.fr:roles-ansible/rsyslog.git
     scm: git
     version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/remmina.git
-    scm: git
-    version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/usbguard.git
-    scm: git
-    version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/glpi-inventory.git
+  - src: git@git.unmondelibre.fr:roles-ansible/gallix.git
     scm: git
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/usbguard.git
     scm: git
     version: main
-    #- src: git@git.unmondelibre.fr:roles-ansible/postfix.git
-    #  scm: git
-    #  version: main
   - src: git@git.unmondelibre.fr:roles-ansible/nft.git
+    scm: git
+    version: main
+  - src: git@git.unmondelibre.fr:roles-ansible/certbot.git
     scm: git
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/strongswan.git
     scm: git
     version: main
-  #- src: git@git.unmondelibre.fr:roles-ansible/mailer.git
-  #  scm: git
-  #  version: main
+# - src: git@git.unmondelibre.fr:roles-ansible/mailer.git
+# #   scm: git
+#   version: main
 
 collections: []

@@ -4,7 +4,6 @@ all:
       hosts:
         HOST_EXEMPLE: {}
       vars:
-          admin_log_group: adm
           ansible_become_pass: local
           ansible_host: 192.168.XX.XX
           fqdn_hostname: host.example.com

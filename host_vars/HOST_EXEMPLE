@@ -12,6 +12,7 @@ fqdn_hostname: host.domain.tld
 
 sshd_port: 22
 
+ansible_host: 192.168.XX.XX
 ip_nonlocal_bind: 1
 
 # List device with usbguard list-devices

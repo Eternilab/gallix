@@ -4,6 +4,29 @@
 
 ---
 #######################################
+- name: "Install some common packages used in Eternilab that has no role yet (APT based)"
+  hosts:
+    - workstations
+  tasks:
+    - name: "Install custom packages"
+      ansible.builtin.apt:
+        state: latest
+        pkg:
+          - curl
+          - bash-completion
+        autoclean: true
+        autoremove: true
+        force_apt_get: true
+        update_cache: true
+        cache_valid_time: 3600
+        install_recommends: false
+      become: true
+      when: "(ansible_facts['pkg_mgr'] == 'apt')\
+      and (ansible_facts['distribution'] == 'Debian')"
+  tags:
+    - install
+    - workstation
+
 ### Customisation poste Gallix
 - name: "Configuration des postes utilisateurs Gallix"
   hosts:
@@ -37,17 +60,17 @@
     - debsecan
     - debsums
     - grub
-    - libreoffice
+    # - libreoffice
     # - nmcli
-    - postfix
-    - keepassxc
-    - strongswan
+    # - postfix
+    # - keepassxc
+    # - strongswan
     # - rsyslog
     # - thunderbird
     # - filezilla
     # - firefox-esr
     - clamav
-    - gallix
+    - securelevel
     # - wireguard
     # - strongswan
   tags:

@@ -26,8 +26,8 @@ ntp_pool_upstream:
   - 2.fr.pool.ntp.org
   - 3.fr.pool.ntp.org
 timezone: "Europe/Paris"
-sshd_users:
-  keys:
-    - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGAot7fxAy+3Jhjs7mOYvTQRA37VAyYnfo05+1dEPegN admin@example"
+# sshd_users:
+#  keys:
+#    - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGAot7fxAy+3Jhjs7mOYvTQRA37VAyYnfo05+1dEPegN admin@example"
 
 disable_ipv6: true
