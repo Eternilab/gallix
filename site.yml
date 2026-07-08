@@ -32,6 +32,7 @@
   hosts:
     - all
   roles:
+    - apt
     - hostname
     - timezone
     - ntpsec
@@ -51,7 +52,6 @@
     - apticron
     - auditd
     - udev
-    - apt
     - unattended-upgrades
     - lynis
     - monit
