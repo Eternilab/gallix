@@ -91,7 +91,7 @@ roles:
   - src: git@git.unmondelibre.fr:roles-ansible/unattended-upgrades.git
     scm: git
     version: main
-  - src: git@git.unmondelibre.fr:roles-ansible/rsyslog.git
+  - src: git@git.unmondelibre.fr:roles-ansible/rsyslog-redirect.git
     scm: git
     version: main
   - src: git@git.unmondelibre.fr:roles-ansible/gallix.git

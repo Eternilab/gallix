@@ -46,7 +46,7 @@
     - sddm
     - sysctl
     - apparmor
-    - watchdog
+    # - watchdog
     - openssl
     - pam
     - apticron
@@ -69,8 +69,8 @@
     # - thunderbird
     # - filezilla
     # - firefox-esr
-    - clamav
-    - securelevel
+    # - clamav
+    # - securelevel
     # - wireguard
     # - strongswan
   tags:

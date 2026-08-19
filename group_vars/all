@@ -1,8 +1,9 @@
 ---
-ansible_managed: "Ansible managed: {{ template_path }} modified on {{ template_run_date }} by {{ template_uid }} on {{ template_host }}"
-sshd_admins: admin1 admin2
+---
+ansible_managed: "Ansible managed: {{ template_path }} by {{ template_uid }} on {{ template_host }}"
+sshd_admins: local
 sshd_allowed_users: "{{ sshd_admins }} debian local"
-sshd_allowed_groups: "{{ sshd_admins }} debian admins"
+sshd_allowed_groups: "{{ sshd_admins }} debian admin"
 # IPs addresses on which sshd must listen
 sshd_ipv4: "{{ ipv4 }}"
 # sshd_ipv6: "{{ ipv6 }}"
@@ -10,24 +11,76 @@ email_tech: tech@example.com
 monit_common_servicelist:
   - system
   - openssh-server
-  - ntpd
 smtp_server: smtp.example.com
-syslog_servers:
-  - 10.100.10.7
 domainname: example.com
-ntp_server_upstream:
-  - 51.15.195.76
-  - 195.154.200.68
-  - 51.158.146.73
-  - 37.59.38.13
-ntp_pool_upstream:
+timezone: "Europe/Paris"
+disable_ipv6: true
+# use by role sysctl to allow ssh to start before network is up
+ip_nonlocal_bind: 1
+ansible_user: local
+pam_apt_packages:
+  - libpam-pwquality
+  - libpam-tmpdir
+  - libpam-fprintd
+firefox_apt_packages:
+  - firefox-esr
+  - firefox-esr-l10n-fr
+firefox_extension_list:
+  - {name: "addon@darkreader.org",
+     url: "{{ firefox_extension_src_url }}/darkreader/latest.xpi",
+     mode: "force_installed"}
+  - {name: "uBlock0@raymondhill.net",
+     url: "{{ firefox_extension_src_url }}/ublock-origin/latest.xpi",
+     mode: "force_installed"}
+  # HTTPS+ Checker
+  - {name: "{b6c51e19-dafa-4207-a133-b39ac9f7f7c2}",
+     url: "{{ firefox_extension_src_url }}/httpspluschecker/latest.xpi",
+     mode: "allowed"}
+  - {name: "spdyindicator@chengsun.github.com",
+     url: "{{ firefox_extension_src_url }}/http2-indicator/latest.xpi",
+     mode: "allowed"}
+  # No Script
+  - {name: "{73a6fe31-595d-460b-a920-fcc0f8843232}",
+     url: "{{ firefox_extension_src_url }}/noscript/latest.xpi",
+     mode: "allowed"}
+  # Tree Style Tab
+  # KeePassXC-Browser
+  - {name: "keepassxc-browser@keepassxc.org",
+     url: "{{ firefox_extension_src_url }}/keepassxc-browser/latest.xpi",
+     mode: "allowed"}
+  # FR pack
+  - {name: "langpack-fr@firefox-esr.mozilla.org",
+     url: "file:///usr/lib/firefox-esr/browser/extensions/langpack-fr@firefox-esr.mozilla.org.xpi",
+     mode: "force_installed"}
+  - {name: "langpack-fr@firefox.mozilla.org",
+     url: "file:///usr/lib/firefox-esr/browser/extensions/langpack-fr@firefox.mozilla.org.xpi",
+     mode: "normal_installed"}
+  - {name: "fr-dicollecte@dictionaries.addons.mozilla.org",
+     url: "{{ firefox_extension_src_url }}/dictionnaire-fran%C3%A7ais1/latest.xpi",
+     mode: "force_installed"}
+libreoffice_apt_packages:
+  - libreoffice
+  - libreoffice-l10n-fr
+  - hyphen-fr
+
+# Infos reseau local
+# proxy_env:
+#  zone: domain.tld
+dns_servers:
+  - 8.8.8.8
+ntp_servers:
   - 0.fr.pool.ntp.org
   - 1.fr.pool.ntp.org
   - 2.fr.pool.ntp.org
   - 3.fr.pool.ntp.org
-timezone: "Europe/Paris"
-# sshd_users:
-#  keys:
-#    - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGAot7fxAy+3Jhjs7mOYvTQRA37VAyYnfo05+1dEPegN admin@example"
-
-disable_ipv6: true
+ipv4_lan_prefix: "192.168.1"
+ipv4_vpn_prefix: "192.168.1"
+ipv4_prefix_size: "1"
+apt_http_proto: "https"
+apt_url_prefix: ""
+# step_ca_ra_fqdn: ra.domain.tld
+# sshd_port: 22
+ipv4_admin_nodes:
+  - 192.168.1.10
+syslog_servers:
+  - 192.168.1.7

@@ -1,0 +1,110 @@
+# SPDX-FileCopyrightText: 2025 Support Eternilab <support@eternilab.com>
+#
+# SPDX-License-Identifier: CECILL-2.1
+
+---
+roles:
+  - src: https://github.com/Eternilab/apparmor.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/apt.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/apticron.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/auditd.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/clamav.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/debsecan.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/debsums.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/fail2ban.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/firefox-esr.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/grub.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/monit.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/needrestart.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/nmcli.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/ntpsec.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/openssh-client.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/openssh-server.git
+    scm: git
+    version: GUIDE_ANSSI
+  - src: https://github.com/Eternilab/openssl.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/pam.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/sddm.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/sysctl.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/sysstat.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/sudo.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/timezone.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/udev.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/hostname.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/molly-guard.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/unattended-upgrades.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/ca-certificate.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/usbguard.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/rsyslog-redirect.git
+    scm: git
+    version: main
+    # - src: https://github.com/Eternilab/postfix.git
+    #  scm: git
+    #  version: main
+  - src: https://github.com/Eternilab/certbot.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/nft.git
+    scm: git
+    version: main
+  - src: https://github.com/Eternilab/strongswan.git
+    scm: git
+    version: main
+
+collections: []
