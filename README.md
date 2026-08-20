@@ -1,41 +1,47 @@
-# Gallix Hardening
+Gallix Hardening
+________________
+
 
 Gallix Hardening est une collection de roles Ansible pour Linux, permettant de configurer et sécuriser un poste Linux.
 
-## Note 
+# Note 
 
-Dans la version actuelle, les rôles ont été développé pour Debian Trixie (13) et peuvent ne pas être compatibles avec les autres versions de Debian ou Ubuntu/
+Dans la version actuelle, les rôles ont été développéis pour Debian Trixie (13) et peuvent ne pas être compatibles avec les autres versions de Debian ou Ubuntu/
 
 
-## Pré-requis 
+# Pré-requis 
 
 Ansible version TLD
 ansible-galaxy
+Commande ```make```
 
-## Installation
 
-Clone the repository and install dependencies:
+# Installation
+
+Cloner le projet
+
+Installer les dépendances
 ```bash
 make depends
 ```
 
-## Configuration
+# Configuration
 
 
-- group_vars/gallix
+- group_vars/all
 - hosts_vars/EXAMPLE
 
-Playbook gallix.yml
+Playbook site.yml
 
-Fichier d'inventaire : hosts, hosts.yml ou hosts.yaml
+Fichier d'inventaire : hosts.yml
 
-## TODO
+# TODO
 
 - Définir des variables par défaut :
 
 ie : ```"{{ some_variable | default('default_value') }}"```
 
-## TECHNICAL REQUIREMENTS
+# TECHNICAL REQUIREMENTS
 
 - ansible server
 - dns server (2 is better)
@@ -46,7 +52,7 @@ ie : ```"{{ some_variable | default('default_value') }}"```
 - admin email
 
 
-## OPTIONNAL
+# OPTIONNAL
 
 - ipv6 network
 - domainanme
@@ -58,12 +64,12 @@ ie : ```"{{ some_variable | default('default_value') }}"```
 - Repository Mirror 
 
 
-## Site configuration
+# Site configuration
 - subnets
 - Timezone
 - lang ?
 
-## Références documentaires
+# Références documentaires
 
 * [https://www.eternilab.com/gallix/ Présentation de Gallix sur le site d'Eternilab]
 * [https://messervices.cyber.gouv.fr/documents-guides/guide_hygiene_informatique_anssi.pdf ANSSI - 01/09/2017 - Guide d’Hygiène Informatique (GHI) v2.0]
@@ -74,13 +80,12 @@ ie : ```"{{ some_variable | default('default_value') }}"```
 * [https://cyber.gouv.fr/documents/388/secnumcloud-referentiel-exigences-v3.2.pdf ANSSI - 08/03/2022 - Référentiel d’exigences des prestataires de services sécurisés d'information en nuage (SecNumCloud) v3.2]
 
 
-## Licence
+# Licence
 
-Copyright (C) 2024 Eternilab <support@eternilab.com>
+Copyright (C) 2026 Eternilab <support@eternilab.com>
 SPDX-License-Identifier: CECILL-2.1
 See LICENCES/
 
-## Contact
+# Contact
 
-Eternilab - @eternilab - tech@eternilab.com
-
+Eternilab - @eternilab - gallix@eternilab.com
