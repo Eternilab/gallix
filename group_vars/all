@@ -1,5 +1,4 @@
 ---
----
 ansible_managed: "Ansible managed: {{ template_path }} by {{ template_uid }} on {{ template_host }}"
 sshd_admins: local
 sshd_allowed_users: "{{ sshd_admins }} debian local"
