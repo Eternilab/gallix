@@ -32,6 +32,7 @@ ntp_bin: ntpsec
 
 # config grub
 # Guide Linux ANSSI BP28 rule BP28_R08
+grub_cmdline_default! "quiet ipv6.disable=1"
 grub_cmdline_linux: "l1tf=full,force page_poison=on pti=on slab_nomerge=yes slub_debug=FZP spec_store_bypass_disable=seccomp spectre_v2=on mds=full,nosmt mce=0 page_alloc.shuffle=1 rng_core.default_quality=500"
 # Authentification grub
 grub_authentification: false

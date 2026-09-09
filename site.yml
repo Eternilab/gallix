@@ -41,23 +41,18 @@
     - openssh-client
     - openssh-server
     - nft
-    - fail2ban
     - sysstat
-    - sddm
     - sysctl
     - apparmor
-    # - watchdog
     - openssl
     - pam
     - apticron
     - auditd
     - udev
-    - unattended-upgrades
-    - lynis
+    - unattended-upgrade
     - monit
     - needrestart
     - usbguard
-    - debsecan
     - debsums
     - grub
     # - libreoffice
